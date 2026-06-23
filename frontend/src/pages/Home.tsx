@@ -5,10 +5,35 @@ import { FacebookIcon, InstagramIcon, LinkedInIcon, TwitterIcon } from '../compo
 import { ProfileImage } from '../components/ui/ProfileImage'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
-import { getReelEmbedUrl, ReelPlayerModal } from '../components/ui/ReelPlayerModal'
+import { ReelPlayerModal } from '../components/ui/ReelPlayerModal'
+import { VideoEmbedClip } from '../components/ui/VideoEmbedClip'
+import { playGalleryVideo } from '../components/ui/videoPlayback'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { images } from '../data/images'
 import { aboutContent, featuredVideos, keyHighlights, profile } from '../data/staticContent'
+
+const homeVideoSections = [
+  {
+    platform: 'instagram' as const,
+    heading: (
+      <>
+        Follow <span className="text-orange-600">@rajeevjaitly</span>
+      </>
+    ),
+    subtitle: 'Latest debates, interviews, and public speeches from Instagram.',
+    videos: featuredVideos.filter((video) => video.platform === 'instagram'),
+  },
+  {
+    platform: 'facebook' as const,
+    heading: (
+      <>
+        Follow <span className="text-orange-600">Rajeev Jaitly</span>
+      </>
+    ),
+    subtitle: 'Latest debates, interviews, and public speeches from Facebook.',
+    videos: featuredVideos.filter((video) => video.platform === 'facebook'),
+  },
+]
 
 const quickNavItems: { label: string; path: string; icon: IconName; image: string }[] = [
   { label: 'Video Gallery', path: '/videos', icon: 'video', image: images.quickNav.videos },
@@ -32,7 +57,6 @@ export function Home() {
     { icon: InstagramIcon, href: profile.social.instagram, label: 'Instagram', handle: '@rajeevjaitly' },
     { icon: LinkedInIcon, href: profile.social.linkedin, label: 'LinkedIn', handle: '' },
   ].filter((s) => s.href)
-  const getPreviewEmbedUrl = (url: string) => `${url.replace(/\/$/, '')}/embed`
 
   return (
     <>
@@ -46,7 +70,7 @@ export function Home() {
         <div className="relative max-w-7xl mx-auto px-4 py-10 sm:py-12 md:py-16 w-full">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
             <div className="min-w-0">
-              <div className="grid grid-cols-[minmax(0,1fr)_clamp(7.5rem,32vw,10.5rem)] gap-x-3 sm:gap-x-4 items-start lg:block">
+              <div className="grid grid-cols-[minmax(0,1fr)_clamp(9rem,36vw,12rem)] gap-x-3 sm:gap-x-4 items-start lg:block">
                 <p className="text-orange-100 font-medium mb-2 text-sm sm:text-base col-start-1 row-start-1">
                   {profile.party}
                 </p>
@@ -55,7 +79,7 @@ export function Home() {
                 </h1>
 
                 <div className="col-start-2 row-start-1 row-span-5 flex items-center justify-center lg:hidden">
-                  <ProfileImage bordered className="!w-32 !h-32 sm:!w-36 sm:!h-36 md:!w-40 md:!h-40" />
+                  <ProfileImage bordered className="!w-36 !h-36 sm:!w-44 sm:!h-44 md:!w-48 md:!h-48" />
                 </div>
 
                 <p className="text-lg sm:text-xl md:text-2xl text-orange-100 mb-1 mt-3 col-start-1 row-start-3 lg:mt-0">
@@ -82,7 +106,7 @@ export function Home() {
               </div>
             </div>
             <div className="hidden lg:flex justify-center lg:sticky lg:top-24">
-              <ProfileImage size="lg" bordered />
+              <ProfileImage bordered className="!w-80 !h-80 xl:!w-96 xl:!h-96" />
             </div>
           </div>
         </div>
@@ -128,7 +152,7 @@ export function Home() {
                     src={item.image}
                     alt=""
                     loading="lazy"
-                    className="w-full h-full object-cover object-center"
+                    className={`w-full h-full ${item.imageFit === 'contain' ? 'object-contain' : 'object-cover object-center'}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                 </div>
@@ -146,63 +170,49 @@ export function Home() {
         <div className="max-w-7xl mx-auto px-4">
           <SectionHeading compact title="Video Gallery" subtitle="Latest debates, interviews & speeches" />
 
-          <div className="rounded-3xl border border-gray-200 bg-white px-4 py-8 md:px-8 md:py-10">
-            <div className="text-center mb-8">
-              <h3 className="text-2xl md:text-4xl font-bold text-gray-900">
-                Follow <span className="text-orange-600">@rajeevjaitly</span>
-              </h3>
-              <p className="text-gray-600 mt-3">Latest debates, interviews, and public speeches in one place.</p>
-            </div>
+          <div className="rounded-3xl border border-gray-200 bg-white px-4 py-8 md:px-8 md:py-10 space-y-12">
+            {homeVideoSections.map((section) => (
+              <div key={section.platform}>
+                <div className="text-center mb-8">
+                  <h3 className="text-2xl md:text-4xl font-bold text-gray-900">{section.heading}</h3>
+                  <p className="text-gray-600 mt-3">{section.subtitle}</p>
+                </div>
 
-            <div className="overflow-x-auto pb-3">
-              <div className="flex gap-4 md:gap-6 min-w-max px-1">
-                {featuredVideos.map((video) => (
-                  <button
-                    type="button"
-                    key={video.id}
-                    onMouseEnter={() => setActiveHomeVideo(video)}
-                    onFocus={() => setActiveHomeVideo(video)}
-                    onClick={() => {
-                      setActiveHomeVideo(video)
-                      setPlayingHomeVideo(video)
-                    }}
-                    className={`group relative w-[210px] md:w-[230px] h-[370px] md:h-[410px] rounded-2xl overflow-hidden shadow-md transition-all ${
-                      activeHomeVideo?.id === video.id
-                        ? 'ring-4 ring-orange-500 scale-[1.01]'
-                        : 'hover:-translate-y-1 hover:shadow-xl'
-                    }`}
-                  >
-                    <iframe
-                      src={getPreviewEmbedUrl(video.sourceUrl)}
-                      title={`${video.title} preview`}
-                      className="w-full h-full pointer-events-none border-0"
-                      loading="lazy"
-                      allow="encrypted-media; picture-in-picture; web-share"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
-                    <div className="absolute left-3 right-3 bottom-3 text-left pointer-events-none">
-                      <p className="text-white font-semibold text-sm line-clamp-2">{video.title}</p>
-                      <p className="text-orange-100 text-xs mt-1">
-                        {videoCategoryLabels[video.category]} · {new Date(video.date).toLocaleDateString('en-IN')}
-                      </p>
-                    </div>
-                  </button>
-                ))}
+                <div className="overflow-x-auto pb-3">
+                  <div className="flex gap-4 md:gap-6 min-w-max px-1">
+                    {section.videos.map((video) => (
+                      <button
+                        type="button"
+                        key={video.id}
+                        onMouseEnter={() => setActiveHomeVideo(video)}
+                        onFocus={() => setActiveHomeVideo(video)}
+                        onClick={() => playGalleryVideo(video, setActiveHomeVideo, setPlayingHomeVideo)}
+                        className={`group relative w-[200px] h-[260px] shrink-0 rounded-xl overflow-hidden shadow-md transition-all ${
+                          activeHomeVideo?.id === video.id
+                            ? 'ring-4 ring-orange-500 scale-[1.01]'
+                            : 'hover:-translate-y-1 hover:shadow-xl'
+                        }`}
+                      >
+                        <VideoEmbedClip
+                          platform={video.platform}
+                          sourceUrl={video.sourceUrl}
+                          embedHref={video.embedHref}
+                          title={video.title}
+                          className="absolute inset-0"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
+                        <div className="absolute left-3 right-3 bottom-3 text-left pointer-events-none">
+                          <p className="text-white font-semibold text-sm line-clamp-2">{video.title}</p>
+                          <p className="text-orange-100 text-xs mt-1">
+                            {videoCategoryLabels[video.category]} · {new Date(video.date).toLocaleDateString('en-IN')}
+                          </p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
-
-            {activeHomeVideo && (
-              <div className="text-center mt-7">
-                <button
-                  type="button"
-                  onClick={() => setPlayingHomeVideo(activeHomeVideo)}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gray-900 text-white font-semibold hover:bg-gray-800 transition-colors"
-                >
-                  <Icon name="play" size={16} />
-                  Watch on Instagram
-                </button>
-              </div>
-            )}
+            ))}
           </div>
           <div className="text-center mt-6">
             <Button to="/videos" variant="outline">View All Videos</Button>
@@ -240,7 +250,9 @@ export function Home() {
 
       {playingHomeVideo && (
         <ReelPlayerModal
-          embedUrl={getReelEmbedUrl(playingHomeVideo.sourceUrl)}
+          sourceUrl={playingHomeVideo.sourceUrl}
+          embedHref={playingHomeVideo.embedHref}
+          platform={playingHomeVideo.platform}
           title={playingHomeVideo.title}
           onClose={() => setPlayingHomeVideo(null)}
         />

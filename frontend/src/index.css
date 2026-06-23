@@ -32,10 +32,81 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Clip Instagram embed.js iframes — height set by ResizeObserver (iframe height − 135px) */
+.ig-embed-clip {
+  overflow: hidden;
+  width: 100%;
+  line-height: 0;
+  background: #000;
+}
+
+.ig-embed-clip .instagram-media {
+  margin: 0 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.ig-embed-clip iframe {
+  display: block;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  pointer-events: none;
+}
+
+.ig-embed-clip--interactive iframe {
+  pointer-events: auto;
+}
+
+/* Facebook video embed — full size, no cropping */
+.fb-embed-clip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+  background: #000;
+}
+
+.fb-embed-clip iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0 !important;
+  pointer-events: none;
+}
+
+.fb-embed-clip--interactive iframe {
+  pointer-events: auto;
+}
+
+.facebook-modal-shell {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #000;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+}
+
+.facebook-modal-shell .fb-embed-clip {
+  height: auto;
+}
+
 .reel-modal-shell {
   position: relative;
   width: min(92vw, 400px);
-  height: min(85dvh, 711px);
+  max-height: 85dvh;
   margin: 0 auto;
   overflow: hidden;
   border-radius: 1rem;

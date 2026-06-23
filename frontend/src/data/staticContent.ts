@@ -9,9 +9,9 @@ export const profile = {
   photo: images.profile,
   intro:
     'A trusted voice of the BJP across regional and national platforms — communicating policy perspectives, addressing public issues, and championing the vision of a developed, inclusive India.',
-  email: 'contact@rajeevjaitly.in',
+  email: 'Jaitly.rajeev@gmail.com',
   phone: '',
-  address: '365, Indira Enclave, Sector-21D, Faridabad, Haryana – 121012',
+  address: 'BJP Headquarters, New Delhi',
   social: {
     facebook: 'https://www.facebook.com/share/1BJiaQktuu/',
     twitter: 'https://x.com/RajeevJaitly',
@@ -51,10 +51,19 @@ export const aboutContent = {
   responsibilities: [] as string[],
 }
 
-export const keyHighlights = [
+export type KeyHighlight = {
+  title: string
+  image: string
+  description: string
+  /** Use contain for tall/portrait photos so nothing is cropped. */
+  imageFit?: 'cover' | 'contain'
+}
+
+export const keyHighlights: KeyHighlight[] = [
   {
     title: 'National Spokesperson',
     image: images.highlights.spokesperson,
+    imageFit: 'contain',
     description: 'Bharatiya Janata Party (BJP) — the trusted voice of the party on national and regional platforms.',
   },
   {
@@ -89,7 +98,7 @@ export const mediaCoverageIntro =
 
 export const featuredChannels = [
   {
-    name: 'AVP News',
+    name: 'ABP News',
     description: 'Political discussions, current affairs analysis, and media appearances.',
     videoUrl: 'https://youtu.be/GY-0ODTVZds',
   },
@@ -113,95 +122,174 @@ export const featuredChannels = [
 export const mediaCoverageFooter =
   'Stay updated with the latest television appearances, debates, interviews, and media interactions.'
 
-export const videos = [
+export type VideoPlatform = 'instagram' | 'facebook'
+export type VideoCategory = 'tv-debate' | 'interview' | 'public-speech'
+
+export type VideoItem = {
+  id: string
+  title: string
+  sourceUrl: string
+  thumbnail: string
+  category: VideoCategory
+  date: string
+  platform: VideoPlatform
+  /** Facebook only: paste href from Facebook → Embed (watch?v=… or /videos/… URL). */
+  embedHref?: string
+}
+
+export const videos: VideoItem[] = [
   {
     id: '1',
-    title: 'Featured Reel',
-    sourceUrl: 'https://www.instagram.com/reel/C4f1cSvvMSH/',
-    thumbnail: images.media.debate,
-    category: 'tv-debate' as const,
-    date: '2026-05-20',
+    title: 'Media Reel',
+    sourceUrl: 'https://www.instagram.com/reel/DYXaec3IOr3/',
+    thumbnail: images.media.interview,
+    category: 'interview',
+    date: '2026-05-08',
+    platform: 'instagram',
   },
   {
     id: '2',
     title: 'Featured Reel',
     sourceUrl: 'https://www.instagram.com/reel/DQHcdBqinD1/',
     thumbnail: images.media.news1,
-    category: 'tv-debate' as const,
+    category: 'tv-debate',
     date: '2026-05-18',
+    platform: 'instagram',
   },
   {
     id: '3',
     title: 'Featured Reel',
     sourceUrl: 'https://www.instagram.com/reel/DGXjwZvPJXo/',
     thumbnail: images.media.debate,
-    category: 'tv-debate' as const,
+    category: 'tv-debate',
     date: '2026-05-16',
+    platform: 'instagram',
   },
   {
     id: '4',
-    title: 'Featured Reel',
-    sourceUrl: 'https://www.instagram.com/reel/DGN1vVpsc6t/',
-    thumbnail: images.media.news1,
-    category: 'tv-debate' as const,
-    date: '2026-05-14',
+    title: 'Media Reel',
+    sourceUrl: 'https://www.instagram.com/reel/DYZ7tKrlDLZ/',
+    thumbnail: images.media.interview,
+    category: 'interview',
+    date: '2026-05-06',
+    platform: 'instagram',
   },
   {
     id: '5',
     title: 'Featured Reel',
     sourceUrl: 'https://www.instagram.com/reel/DFj9-5hpJUn/',
     thumbnail: images.media.debate,
-    category: 'tv-debate' as const,
+    category: 'tv-debate',
     date: '2026-05-12',
+    platform: 'instagram',
   },
   {
     id: '6',
     title: 'Media Reel',
     sourceUrl: 'https://www.instagram.com/reel/DYJ0jqqlZrb/',
     thumbnail: images.media.interview,
-    category: 'interview' as const,
+    category: 'interview',
     date: '2026-05-10',
+    platform: 'instagram',
   },
   {
     id: '7',
-    title: 'Media Reel',
-    sourceUrl: 'https://www.instagram.com/reel/DYXaec3IOr3/',
-    thumbnail: images.media.interview,
-    category: 'interview' as const,
-    date: '2026-05-08',
+    title: 'Featured Reel',
+    sourceUrl: 'https://www.instagram.com/reel/C4f1cSvvMSH/',
+    thumbnail: images.media.debate,
+    category: 'tv-debate',
+    date: '2026-05-20',
+    platform: 'instagram',
   },
   {
     id: '8',
-    title: 'Media Reel',
-    sourceUrl: 'https://www.instagram.com/reel/DYZ7tKrlDLZ/',
-    thumbnail: images.media.interview,
-    category: 'interview' as const,
-    date: '2026-05-06',
+    title: 'Featured Reel',
+    sourceUrl: 'https://www.instagram.com/reel/DGN1vVpsc6t/',
+    thumbnail: images.media.news1,
+    category: 'tv-debate',
+    date: '2026-05-14',
+    platform: 'instagram',
   },
   {
     id: '9',
     title: 'Media Reel',
     sourceUrl: 'https://www.instagram.com/reel/DOvhZVoDPvf/',
     thumbnail: images.media.interview,
-    category: 'interview' as const,
+    category: 'interview',
     date: '2026-05-04',
+    platform: 'instagram',
   },
   {
     id: '10',
     title: 'Public Address',
     sourceUrl: 'https://www.instagram.com/reel/DTIpHF-EaUc/',
     thumbnail: images.media.press,
-    category: 'public-speech' as const,
+    category: 'public-speech',
     date: '2026-05-02',
+    platform: 'instagram',
   },
   {
     id: '11',
     title: 'Public Address',
     sourceUrl: 'https://www.instagram.com/reel/DPROLT1kx-i/',
     thumbnail: images.media.press,
-    category: 'public-speech' as const,
+    category: 'public-speech',
     date: '2026-04-30',
+    platform: 'instagram',
+  },
+  {
+    id: '12',
+    title: 'Featured Video',
+    sourceUrl: 'https://www.facebook.com/reel/2102450540291649',
+    embedHref: 'https://www.facebook.com/reel/2102450540291649',
+    thumbnail: images.media.debate,
+    category: 'tv-debate',
+    date: '2026-05-22',
+    platform: 'facebook',
+  },
+  {
+    id: '13',
+    title: 'Featured Video',
+    sourceUrl: 'https://www.facebook.com/reel/750759570764864',
+    embedHref: 'https://www.facebook.com/reel/750759570764864',
+    thumbnail: images.media.news1,
+    category: 'tv-debate',
+    date: '2026-05-21',
+    platform: 'facebook',
+  },
+  {
+    id: '14',
+    title: 'Featured Video',
+    sourceUrl: 'https://www.facebook.com/reel/784514824076962',
+    embedHref: 'https://www.facebook.com/reel/784514824076962',
+    thumbnail: images.media.interview,
+    category: 'interview',
+    date: '2026-05-20',
+    platform: 'facebook',
+  },
+  {
+    id: '15',
+    title: 'Featured Video',
+    sourceUrl: 'https://www.facebook.com/reel/1273200591285343',
+    embedHref: 'https://www.facebook.com/reel/1273200591285343',
+    thumbnail: images.media.press,
+    category: 'public-speech',
+    date: '2026-05-19',
+    platform: 'facebook',
+  },
+  {
+    id: '16',
+    title: 'Featured Video',
+    sourceUrl: 'https://www.facebook.com/reel/1248539920733208',
+    embedHref: 'https://www.facebook.com/reel/1248539920733208',
+    thumbnail: images.media.debate,
+    category: 'tv-debate',
+    date: '2026-05-18',
+    platform: 'facebook',
   },
 ]
 
-export const featuredVideos = videos.slice(0, 9)
+export const featuredVideos: VideoItem[] = [
+  ...videos.filter((video) => video.platform === 'instagram').slice(0, 6),
+  ...videos.filter((video) => video.platform === 'facebook'),
+]

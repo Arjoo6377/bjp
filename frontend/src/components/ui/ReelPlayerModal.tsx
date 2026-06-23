@@ -1,11 +1,19 @@
 import { useEffect } from 'react'
+import type { VideoPlatform } from '../../data/staticContent'
 import { Icon } from './Icon'
+import { VideoEmbedClip } from './VideoEmbedClip'
 
 interface ReelPlayerModalProps {
-  embedUrl: string
   title: string
   onClose: () => void
   variant?: 'reel' | 'youtube'
+  platform?: VideoPlatform
+  /** Instagram / Facebook page URL (reel variant) */
+  sourceUrl?: string
+  /** Facebook embed href from Facebook → Embed dialog */
+  embedHref?: string
+  /** YouTube or legacy iframe URL */
+  embedUrl?: string
 }
 
 export function getReelEmbedUrl(url: string) {
@@ -23,7 +31,15 @@ export function getYouTubeEmbedUrl(url: string) {
   return `https://www.youtube.com/embed/${id}?autoplay=1`
 }
 
-export function ReelPlayerModal({ embedUrl, title, onClose, variant = 'reel' }: ReelPlayerModalProps) {
+export function ReelPlayerModal({
+  sourceUrl,
+  embedHref,
+  embedUrl,
+  title,
+  onClose,
+  variant = 'reel',
+  platform = 'instagram',
+}: ReelPlayerModalProps) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
     return () => {
@@ -48,7 +64,13 @@ export function ReelPlayerModal({ embedUrl, title, onClose, variant = 'reel' }: 
       aria-label="Video player"
     >
       <div
-        className={`relative w-full ${variant === 'youtube' ? 'max-w-[min(100%,900px)]' : 'max-w-[min(100%,400px)]'}`}
+        className={`relative w-full ${
+          variant === 'youtube'
+            ? 'max-w-[min(100%,900px)]'
+            : platform === 'facebook'
+              ? 'max-w-[min(100%,560px)]'
+              : 'max-w-[min(100%,300px)]'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -59,14 +81,33 @@ export function ReelPlayerModal({ embedUrl, title, onClose, variant = 'reel' }: 
         >
           <Icon name="x" size={28} />
         </button>
-        <div className={variant === 'youtube' ? 'youtube-modal-shell' : 'reel-modal-shell'}>
-          <iframe
-            src={embedUrl}
-            title={title}
-            className={variant === 'youtube' ? 'youtube-modal-iframe' : 'reel-modal-iframe'}
-            allow="autoplay; encrypted-media; picture-in-picture; web-share"
-            allowFullScreen
-          />
+        <div
+          className={
+            variant === 'youtube'
+              ? 'youtube-modal-shell'
+              : platform === 'facebook'
+                ? 'facebook-modal-shell'
+                : 'reel-modal-shell'
+          }
+        >
+          {variant === 'reel' && sourceUrl ? (
+            <VideoEmbedClip
+              platform={platform}
+              sourceUrl={sourceUrl}
+              embedHref={embedHref}
+              title={title}
+              interactive
+              embedWidth={platform === 'facebook' ? 560 : 300}
+            />
+          ) : (
+            <iframe
+              src={embedUrl}
+              title={title}
+              className={variant === 'youtube' ? 'youtube-modal-iframe' : 'reel-modal-iframe'}
+              allow="autoplay; encrypted-media; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          )}
         </div>
       </div>
     </div>

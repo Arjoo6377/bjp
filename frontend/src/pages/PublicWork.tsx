@@ -26,7 +26,11 @@ export function PublicWorkPage() {
           <div className="grid md:grid-cols-2 gap-6">
             {keyHighlights.map((item, i) => (
               <Card key={item.title} className="!p-0 overflow-hidden">
-                <img src={item.image} alt={item.title} className="w-full h-52 object-cover" />
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className={`w-full h-52 ${item.imageFit === 'contain' ? 'object-contain bg-gray-100' : 'object-cover'}`}
+                />
                 <div className="p-6">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="p-2 bg-orange-100 rounded-lg">

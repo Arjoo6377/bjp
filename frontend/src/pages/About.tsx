@@ -141,7 +141,7 @@ export function About() {
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${item.imageFit === 'contain' ? 'object-contain' : 'object-cover'}`}
                   />
                   <div className="absolute top-3 left-3 w-9 h-9 bg-white/95 rounded-lg flex items-center justify-center shadow-sm">
                     <span className="text-sm font-bold text-orange-700">{String(index + 1).padStart(2, '0')}</span>

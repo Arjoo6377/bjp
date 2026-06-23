@@ -35,10 +35,6 @@ export function Footer() {
                 {profile.address}
               </li>
               <li className="flex items-center gap-2">
-                <Icon name="phone" size={16} className="shrink-0 text-orange-400" />
-                {profile.phone}
-              </li>
-              <li className="flex items-center gap-2">
                 <Icon name="mail" size={16} className="shrink-0 text-orange-400" />
                 {profile.email}
               </li>
